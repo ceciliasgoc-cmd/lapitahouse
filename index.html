@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Pita Guesthouse | Naturaleza y Confort en Almería</title>
+
+    <!-- SEO -->
+    <meta name="description" content="La Pita Guesthouse en Almería. Alojamiento acogedor cerca de la playa con terraza, Wi-Fi y excelente ubicación.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2d6a4f;
+            --secondary-color: #f4a261;
+            --bg-color: #fefae0;
+            --text-color: #4a4a4a;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        h1, h2 {
+            font-family: 'Pacifico', cursive;
+            color: var(--primary-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(45, 106, 79, 0.6), rgba(45, 106, 79, 0.4)),
+            url('https://via.placeholder.com/1920x600') center/cover;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 { font-size: 3rem; }
+
+        .booking-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin: -40px auto 40px;
+            width: 85%;
+        }
+
+        .booking-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input, button {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: var(--secondary-color);
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        .resenha {
+            display: none;
+        }
+
+        .resenha.ativa {
+            display: block;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 24px;
+        }
+
+        .popup-overlay {
+            position: fixed;
+            background: rgba(0,0,0,0.6);
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+        }
+
+        .popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="popup-overlay" id="instaPopup">
+    <div class="popup-content">
+        <span onclick="cerrarPopup()" style="cursor:pointer;">X</span>
+        <h2>¡Síguenos!</h2>
+
+       
+        <a href="https://instagram.com/cecilia_soaresx" target="_blank">
+            Ver Instagram
+        </a>
+    </div>
+</div>
+
+<header class="hero">
+    <div>
+        <h1>La Pita Guesthouse</h1>
+        <p>Tu refugio natural en Almería</p>
+    </div>
+</header>
+
+<div class="booking-bar">
+    <form onsubmit="redirecionarBooking(event)" class="booking-form">
+        <input type="date" id="checkin" required>
+        <input type="date" id="checkout" required>
+        <button type="submit">Reservar</button>
+    </form>
+</div>
+
+<div class="container">
+
+    <div class="resenha ativa">Excelente lugar ⭐⭐⭐⭐⭐</div>
+    <div class="resenha">Muy acogedor ⭐⭐⭐⭐⭐</div>
+
+</div>
+
+<a href="https://wa.me/34600000000" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+
+    // Popup seguro
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('instaPopup').classList.add('show');
+        }, 2000);
+    });
+
+    function cerrarPopup() {
+        document.getElementById('instaPopup').classList.remove('show');
+    }
+
+    // Reviews seguro
+    const resenhas = document.querySelectorAll('.resenha');
+    let indexAtual = 0;
+
+    if (resenhas.length > 0) {
+        setInterval(() => {
+            resenhas[indexAtual].classList.remove('ativa');
+            indexAtual = (indexAtual + 1) % resenhas.length;
+            resenhas[indexAtual].classList.add('ativa');
+        }, 4000);
+    }
+
+    // Booking com validação
+    function redirecionarBooking(e) {
+        e.preventDefault();
+
+        const checkin = document.getElementById('checkin').value;
+        const checkout = document.getElementById('checkout').value;
+
+        if (!checkin || !checkout) {
+            alert("Selecciona fechas");
+            return;
+        }
+
+        // 
+        const link = `https://www.booking.com/hotel/es/la-pita-guesthouse.es.html`;
+
+        window.open(link, '_blank');
+    }
+
+</script>
+
+</body>
+</html>
